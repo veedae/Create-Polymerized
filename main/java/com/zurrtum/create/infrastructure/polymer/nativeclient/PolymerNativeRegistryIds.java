@@ -96,7 +96,7 @@ public final class PolymerNativeRegistryIds {
         Map<String, Integer> states = new HashMap<>();
         try (var raw = Objects.requireNonNull(
                         PolymerNativeRegistryIds.class.getResourceAsStream(
-                                "/polymerpatch/native-create-6.0.9-2-registry.tsv.gz"),
+                                "/polymerpatch/native-create-6.0.9-3-registry.tsv.gz"),
                         "Missing original Create registry snapshot");
                 var reader =
                         new BufferedReader(new InputStreamReader(new GZIPInputStream(raw), StandardCharsets.UTF_8))) {

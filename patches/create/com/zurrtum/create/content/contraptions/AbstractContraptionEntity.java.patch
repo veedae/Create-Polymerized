@@ -8,33 +8,3 @@
  import com.zurrtum.create.foundation.collision.Matrix3d;
  import com.zurrtum.create.infrastructure.packet.s2c.*;
  import io.netty.handler.codec.DecoderException;
-@@ -422,10 +423,7 @@
-         float angle = AngleHelper.deg(-Mth.atan2(motion.x, motion.z));
-         angle = AngleHelper.angleLerp(0.4f, prevAngle, angle);
-         if (level().isClientSide()) {
--            InterpolationHandler interpolator = living.getInterpolation();
--            if (interpolator != null) {
--                interpolator.interpolationData.steps = 0;
--            }
-+            living.getInterpolation().cancel();
-             living.lerpHeadTo(0, 0);
-             living.setYRot(angle);
-             living.setXRot(0);
-@@ -818,7 +816,7 @@
- 
-     @Override
-     public PushReaction getPistonPushReaction() {
--        return PushReaction.IGNORE;
-+        return PushReaction.IGNORE_ENTITY;
-     }
- 
-     public void setContraptionMotion(Vec3 vec) {
-@@ -887,7 +885,7 @@
-             riding = riding.getVehicle();
-         }
- 
--        return e.getPistonPushReaction() == PushReaction.NORMAL;
-+        return e.getPistonPushReaction() == PushReaction.PUSH_PULL;
-     }
- 
-     @Override

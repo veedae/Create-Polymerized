@@ -1,6 +1,6 @@
 --- a/com/zurrtum/create/content/trains/station/StationBlock.java
 +++ b/com/zurrtum/create/content/trains/station/StationBlock.java
-@@ -1,20 +1,24 @@
+@@ -1,18 +1,21 @@
  package com.zurrtum.create.content.trains.station;
  
 -import com.zurrtum.create.AllBlockEntityTypes;
@@ -22,11 +22,8 @@
 +import net.minecraft.network.chat.Component;
  import net.minecraft.sounds.SoundEvents;
  import net.minecraft.sounds.SoundSource;
-+import net.minecraft.util.Prediction;
- import net.minecraft.util.RandomSource;
- import net.minecraft.world.Container;
- import net.minecraft.world.InteractionHand;
-@@ -33,6 +37,7 @@
+ import net.minecraft.util.Prediction;
+@@ -34,6 +37,7 @@
  import net.minecraft.world.level.block.state.StateDefinition;
  import net.minecraft.world.level.block.state.properties.BooleanProperty;
  import net.minecraft.world.level.material.FluidState;
@@ -34,16 +31,7 @@
  import net.minecraft.world.level.pathfinder.PathComputationType;
  import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
  import net.minecraft.world.phys.BlockHitResult;
-@@ -169,7 +174,7 @@
-                 if (level.isClientSide()) {
-                     return InteractionResult.SUCCESS;
-                 }
--                player.getInventory().placeItemBackInInventory(autoSchedule.copy());
-+                player.getInventory().placeItemBackInInventory(autoSchedule.copy(), Prediction.SERVER_ONLY);
-                 station.depotBehaviour.removeHeldItem();
-                 station.notifyUpdate();
-                 player.level().playSound(
-@@ -191,6 +196,23 @@
+@@ -192,6 +196,23 @@
      }
  
      @Override

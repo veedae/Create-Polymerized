@@ -1,18 +1,6 @@
 --- a/com/zurrtum/create/content/equipment/toolbox/ToolboxBlock.java
 +++ b/com/zurrtum/create/content/equipment/toolbox/ToolboxBlock.java
-@@ -1,6 +1,5 @@
- package com.zurrtum.create.content.equipment.toolbox;
- 
--import com.mojang.serialization.MapCodec;
- import com.zurrtum.create.*;
- import com.zurrtum.create.api.entity.FakePlayerHandler;
- import com.zurrtum.create.foundation.block.IBE;
-@@ -12,10 +11,12 @@
- import net.minecraft.core.component.DataComponents;
- import net.minecraft.server.level.ServerLevel;
- import net.minecraft.server.level.ServerPlayer;
-+import net.minecraft.util.Prediction;
- import net.minecraft.util.RandomSource;
+@@ -16,6 +16,7 @@
  import net.minecraft.world.Container;
  import net.minecraft.world.InteractionHand;
  import net.minecraft.world.InteractionResult;
@@ -20,25 +8,7 @@
  import net.minecraft.world.entity.LivingEntity;
  import net.minecraft.world.entity.player.Player;
  import net.minecraft.world.item.DyeColor;
-@@ -43,8 +44,6 @@
- 
-     protected final DyeColor color;
- 
--    public static final MapCodec<ToolboxBlock> CODEC = simpleCodec(p -> new ToolboxBlock(DyeColor.WHITE, p));
--
-     public ToolboxBlock(DyeColor color, Properties properties) {
-         super(properties);
-         this.color = color;
-@@ -123,7 +122,7 @@
-             );
-             world.destroyBlock(pos, false);
-             if (world.getBlockState(pos) != state) {
--                player.getInventory().placeItemBackInInventory(cloneItemStack);
-+                player.getInventory().placeItemBackInInventory(cloneItemStack, Prediction.SERVER_ONLY);
-             }
-         }
-     }
-@@ -194,12 +193,39 @@
+@@ -192,12 +193,39 @@
          if (level.isClientSide()) {
              return InteractionResult.SUCCESS;
          }
@@ -79,14 +49,3 @@
      public BlockState getStateForPlacement(BlockPlaceContext context) {
          FluidState ifluidstate = context.getLevel().getFluidState(context.getClickedPos());
          return super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite())
-@@ -229,10 +255,5 @@
-     public int getAnalogOutputSignal(BlockState pState, Level pLevel, BlockPos pPos, Direction direction) {
-         return ItemHelper.calcRedstoneFromBlockEntity(this, pLevel, pPos);
-     }
--
--    @Override
--    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
--        return CODEC;
--    }
- }
- 

@@ -1,32 +1,6 @@
 --- a/com/zurrtum/create/foundation/blockEntity/behaviour/filtering/ServerFilteringBehaviour.java
 +++ b/com/zurrtum/create/foundation/blockEntity/behaviour/filtering/ServerFilteringBehaviour.java
-@@ -19,6 +19,7 @@
- import net.minecraft.sounds.SoundEvents;
- import net.minecraft.sounds.SoundSource;
- import net.minecraft.util.Mth;
-+import net.minecraft.util.Prediction;
- import net.minecraft.world.InteractionHand;
- import net.minecraft.world.entity.item.ItemEntity;
- import net.minecraft.world.entity.player.Inventory;
-@@ -277,7 +278,7 @@
-                 1
-             ).isEmpty()) {
-                 if (!refund.isEmpty()) {
--                    inventory.placeItemBackInInventory(refund);
-+                    inventory.placeItemBackInInventory(refund, Prediction.SERVER_ONLY);
-                 }
-                 setFilter(side, copied);
-                 return true;
-@@ -292,7 +293,7 @@
-         }
- 
-         if (!refund.isEmpty()) {
--            inventory.placeItemBackInInventory(refund);
-+            inventory.placeItemBackInInventory(refund, Prediction.SERVER_ONLY);
-         }
- 
-         return setFilter(side, copied);
-@@ -312,13 +313,7 @@
+@@ -313,13 +313,7 @@
              return;
          }
  
@@ -34,14 +8,14 @@
 -        if (filter.getItem() instanceof FilterItem) {
 -            Inventory inventory = player.getInventory();
 -            if (!player.isCreative() || inventory.count(filter, 1) == 0) {
--                inventory.placeItemBackInInventory(filter.copy());
+-                inventory.placeItemBackInInventory(filter.copy(), Prediction.SERVER_ONLY);
 -            }
 -        }
 +        ItemStack filter = getFilter(side).copy();
  
          if (toApply.getItem() instanceof FilterItem) {
              toApply.setCount(1);
-@@ -330,6 +325,14 @@
+@@ -331,6 +325,14 @@
              return;
          }
  

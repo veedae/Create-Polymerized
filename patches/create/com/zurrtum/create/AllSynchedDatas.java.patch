@@ -1,6 +1,6 @@
 --- a/com/zurrtum/create/AllSynchedDatas.java
 +++ b/com/zurrtum/create/AllSynchedDatas.java
-@@ -125,13 +125,28 @@
+@@ -126,13 +126,28 @@
          return handler;
      }
  
@@ -11,16 +11,16 @@
 +        synchronized (AllSynchedDatas.class) {
 +            return ALL.computeIfAbsent(type, SynchedData::new);
 +        }
-+    }
-+
+     }
+ 
 +    public static boolean isCreateOnly(Entity entity, int id) {
 +        SynchedData data;
 +        synchronized (AllSynchedDatas.class) {
 +            data = ALL.get(entity.getClass());
 +        }
 +        return data != null && data.nativeSize > 0 && id >= data.nativeSize && id < data.size;
-     }
- 
++    }
++
      public static void onData(SyncedDataHolder entity, DataValue<?> entry) {
 -        ON_DATA.computeIfAbsent(entity.getClass(), AllSynchedDatas::getParentOrEmpty)
 -            .ifPresent(data -> data.onData(entity, entry));
@@ -32,7 +32,7 @@
      }
  
      private static Optional<SynchedData> getParentOrEmpty(Class<?> type) {
-@@ -149,6 +164,7 @@
+@@ -150,6 +165,7 @@
      }
  
      public static class SynchedData {
@@ -40,7 +40,7 @@
          private final Class<?> type;
          private final Deque<Entry<?>> datas = new ArrayDeque<>();
          private List<Consumer<SynchedEntityData.DataItem<?>[]>> actions;
-@@ -170,6 +186,7 @@
+@@ -171,6 +187,7 @@
          }
  
          private void preparse(int index, @Nullable SynchedData parent) {
@@ -48,11 +48,23 @@
              if (parent != null) {
                  if (datas.isEmpty()) {
                      datas.addAll(parent.datas);
-@@ -195,30 +212,32 @@
+@@ -196,30 +213,32 @@
          }
  
          public int preparse(ClassTreeIdRegistry map, BiFunction<ClassTreeIdRegistry, Class<?>, Integer> factory) {
 -            if (size != 0) {
+-                return size;
+-            }
+-            Deque<SynchedData> parents = new ArrayDeque<>();
+-            SynchedData parent = null;
+-            Class<?> key = type;
+-            while (key != Entity.class) {
+-                key = key.getSuperclass();
+-                SynchedData data = ALL.get(key);
+-                if (data != null) {
+-                    if (data.size != 0) {
+-                        parent = data;
+-                        break;
 +            synchronized (AllSynchedDatas.class) {
 +                if (size != 0) {
 +                    return size;
@@ -69,30 +81,17 @@
 +                            break;
 +                        }
 +                        parents.addFirst(data);
-+                    }
-+                }
+                     }
+-                    parents.addFirst(data);
+                 }
 +                while (!parents.isEmpty()) {
 +                    SynchedData data = parents.pollFirst();
 +                    data.preparse(factory.apply(map, data.type), parent);
 +                    parent = data;
 +                }
 +                preparse(factory.apply(map, type), parent);
-                 return size;
++                return size;
              }
--            Deque<SynchedData> parents = new ArrayDeque<>();
--            SynchedData parent = null;
--            Class<?> key = type;
--            while (key != Entity.class) {
--                key = key.getSuperclass();
--                SynchedData data = ALL.get(key);
--                if (data != null) {
--                    if (data.size != 0) {
--                        parent = data;
--                        break;
--                    }
--                    parents.addFirst(data);
--                }
--            }
 -            while (!parents.isEmpty()) {
 -                SynchedData data = parents.pollFirst();
 -                data.preparse(factory.apply(map, data.type), parent);
@@ -103,7 +102,7 @@
          }
  
          public void register(SynchedEntityData.DataItem<?>[] entries) {
-@@ -241,9 +260,10 @@
+@@ -242,9 +261,10 @@
          private final EntityDataSerializer<T> handler;
          private final Supplier<T> def;
          private final @Nullable BiConsumer<? extends SyncedDataHolder, T> listener;
@@ -117,7 +116,7 @@
  
          @SuppressWarnings("unchecked")
          private Entry(
-@@ -265,7 +285,8 @@
+@@ -266,7 +286,8 @@
              get = target -> target.getEntityData().get(data);
              set = (target, value, force) -> target.getEntityData().set(data, value, force);
              add = (otherType, otherId) -> {
@@ -127,7 +126,7 @@
                  map.put(type, data);
                  get = target -> target.getEntityData().get(map.get(target.getClass()));
                  set = (target, value, force) -> target.getEntityData().set(map.get(target.getClass()), value, force);
-@@ -280,7 +301,9 @@
+@@ -281,7 +302,9 @@
          }
  
          public Consumer<SynchedEntityData.DataItem<?>[]> add(Class<?> type, int id) {
