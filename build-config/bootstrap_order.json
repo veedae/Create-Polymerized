@@ -1,0 +1,1545 @@
+{
+  "entrypoints": [
+    "dev.veeda.createpoly.PolymerPatchCreate"
+  ],
+  "event_count": 256,
+  "events": [
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@dev/veeda/createpoly/NativeMetadataSnapshots",
+      "site": "dev/veeda/createpoly/NativeMetadataSnapshots.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@dev/veeda/createpoly/NativeMetadataSnapshots",
+      "site": "dev/veeda/createpoly/NativeMetadataSnapshots.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@dev/veeda/createpoly/NativeMetadataSnapshots",
+      "site": "dev/veeda/createpoly/NativeMetadataSnapshots.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/resourcepack/api/PolymerResourcePackUtils.addModAssets",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/resourcepack/api/PolymerResourcePackUtils.addModAssets",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "dev/veeda/createpoly/PatchAssets.addOverrides",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerItemModelAssets.rewriteCreateItemModels",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerItemModelAssets.addDisplayItemModels",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerTintedModels.addItemModels",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/block/PolymerBlockParts.addItemModels",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerGuiPackAssets.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/block/PolymerFluidVisuals.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/collision/PolymerWallCollision.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/effects/PolymerBlockParticles.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerMarketItems.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerModelMaterials.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/collision/PolymerLadders.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/block/PolymerStationParts.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/resourcepack/api/PolymerResourcePackUtils.markAsRequired",
+      "descriptor": "()V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerPackRegistration.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/item/PolymerItem.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/item/Item;Leu/pb4/polymer/core/api/item/PolymerItem;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerItemProjections.registerItems"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlockUtils.registerBlockEntity",
+      "descriptor": "(Lnet/minecraft/world/level/block/entity/BlockEntityType;Leu/pb4/polymer/core/api/utils/PolymerSyncedObject;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerItemProjections$2",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerItemProjections.registerBlockEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts.registerCarriers"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts$Carrier",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts.registerCarriers"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts$HolderProvider",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerCopycatParts.registerCarriers"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerBounceBlocks.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerLadders.registerNativeHost"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerBlockCollision",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerBlockCollision.reserveCarriers"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerBlockCollision",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerBlockCollision.reserveCarriers"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerCrackModels",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerCrackModels.request"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerCrackModels.request"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerCrackModels.request"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerMultipartBlocks.registerNativeWall"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticProxyRange",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticProxyRange.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticProxyRange",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticProxyRange.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision$2",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerStaticCollision.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerShapeCollision",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerShapeCollision.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerShapeCollision",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerShapeCollision.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.requestTexturedState"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.requestTexturedState"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$CrushingControllerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$InvisibleBlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerFluidVisuals$FluidCarrier",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerFluidVisuals.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerFluidVisuals$Provider",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerFluidVisuals.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestEmpty",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$FixedBlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$FixedBlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$DoorCarrierProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerMultipartBlocks$CarrierProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerMultipartBlocks.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerMultipartBlocks.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$BlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$FixedBlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.pairedTrapdoor"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.pairedTrapdoor"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerTerrainPromotion.promote"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothVisuals$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothVisuals.registerNativeHost"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothVisuals$2",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothVisuals.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections$FixedBlockProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerBlockProjections.registerBlocks"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/BlockResourceCreator.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Ljava/util/function/Predicate;[Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/block/PolymerBlock.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/core/api/block/PolymerBlock;)V",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers$Carrier",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSeatCarriers.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerLadders.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/effects/PolymerBlockParticles.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/blocks/api/PolymerBlockResourceUtils.requestBlock",
+      "descriptor": "(Leu/pb4/polymer/blocks/api/BlockModelType;Leu/pb4/polymer/blocks/api/PolymerBlockModel;)Lnet/minecraft/world/level/block/state/BlockState;",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/effects/PolymerBlockParticles.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerProxyMining",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerProxyMining.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/collision/PolymerProxyMining",
+      "site": "com/zurrtum/create/infrastructure/polymer/collision/PolymerProxyMining.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Lit/unimi/dsi/fastutil/Function;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.packageEntityProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.potatoProjectileProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.seatEntityProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "eu/pb4/polymer/core/api/entity/PolymerEntityUtils.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Ljava/util/function/Function;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.invisibleMarkerProjection",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerEntityProjections.registerEntities"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.finish",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/NativeControlFreeze.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerBogeyInteractions",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerBogeyInteractions.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionPassengers",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionPassengers.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainHud.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls.freezeDrivers",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainControls.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/train/PolymerRailVisuals$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerRailVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerRailVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerRailVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerContraptionVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerMinecartInteractions.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerElevatorControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerKineticVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerKineticVisuals.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/AttackBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerArmTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerBeltConnectorPreview",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerBeltConnectorPreview.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerBeltPlayers",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerBeltPlayers.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerBeltPlayers",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerBeltPlayers.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothPrice",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothPrice.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothPrice",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerTableClothPrice.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeRegistryIds",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeRegistryIds.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeClients",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeClients.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeClients",
+      "site": "com/zurrtum/create/infrastructure/polymer/nativeclient/PolymerNativeClients.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/AttackBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerEjectorTargets.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerSymmetryWand.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerStationParts",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerStationParts.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerBearingDiagnostics",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerBearingDiagnostics.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerBacktankAir",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerBacktankAir.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerBacktankAir",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerBacktankAir.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerDivingBoots",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerDivingBoots.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerBlockControls",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerBlockControls.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/AttackBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerSuperGlue.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerWorldPreviews.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerBlockParts",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerBlockParts.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerBlockParts",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerBlockParts.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts",
+      "site": "com/zurrtum/create/infrastructure/polymer/interaction/PolymerPackagePorts.register"
+    },
+    {
+      "sink": "eu/pb4/polymer/virtualentity/api/BlockWithElementHolder.registerOverlay",
+      "descriptor": "(Lnet/minecraft/world/level/block/Block;Leu/pb4/polymer/virtualentity/api/BlockWithElementHolder;)Z",
+      "handle": "new@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors$1",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors",
+      "site": "com/zurrtum/create/infrastructure/polymer/block/PolymerChainConveyors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrackVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrackVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrackPlacementPreview.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerPlayerEffects",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerPlayerEffects.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerCardboardDisguise.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerHangingPose.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerHangingPose.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerBlueprintGui.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerBlueprintVisuals.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerHolderRange.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerHolderRange.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerThresholdGui",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerThresholdGui.registerInteraction"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.loadOffsets",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerScreenEditors.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useEntity",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseEntityCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackBlock",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/AttackBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackEntity",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/AttackEntityCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerHudRadial.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerGogglesOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay",
+      "site": "com/zurrtum/create/infrastructure/polymer/hud/PolymerShopOverlay.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerBacktankWear.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.onUseItem",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.register"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput",
+      "site": "com/zurrtum/create/infrastructure/polymer/equipment/PolymerLinkedControllerInput.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogSessions$StateMap",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogSessions$StateMap.bind"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogSessions$StateMap",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogSessions$StateMap.bind"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerInventorySync",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerInventorySync.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerInventorySync",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerInventorySync.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/PolymerInventorySync.flush",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerInventorySync.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerDialogService.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderTopics",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderTopics.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderTopics",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderTopics.register"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/PolymerRegistrySync",
+      "site": "com/zurrtum/create/infrastructure/polymer/PolymerRegistrySync.registerSyncAudit"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainParticles.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainParticles.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainParticles",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainParticles.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicMenus.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicMenus",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicMenus.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicMenus",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicMenus.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicOutline.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerQuill.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers",
+      "site": "com/zurrtum/create/infrastructure/polymer/contraption/PolymerObserverPlayers.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useBlock",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.attackBlock",
+      "descriptor": "(Lnet/fabricmc/fabric/api/event/player/AttackBlockCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "com/zurrtum/create/infrastructure/polymer/AdapterInteractions.useItem",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/fabricmc/fabric/api/event/player/UseItemCallback;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicHud.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools",
+      "site": "com/zurrtum/create/infrastructure/polymer/schematic/PolymerSchematicTools.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages.tick",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages",
+      "site": "com/zurrtum/create/infrastructure/polymer/train/PolymerTrainMessages.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.addPhaseOrdering",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V",
+      "handle": null,
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerGuiPreviews.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Lnet/minecraft/resources/Identifier;Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/gui/PolymerGuiPreviews.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/gui/PolymerGuiPreviews.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderDialog.addAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.flush",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.addHoldAssets",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    },
+    {
+      "sink": "net/fabricmc/fabric/api/event/Event.register",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "handle": "lambda@com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry",
+      "site": "com/zurrtum/create/infrastructure/polymer/ponder/PolymerPonderEntry.onInitialize"
+    }
+  ],
+  "walked_methods": 363
+}

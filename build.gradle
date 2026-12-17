@@ -1,0 +1,258 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
+    id "com.diffplug.spotless" version "8.9.0"
+}
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.nucleoid.xyz" }
+    maven { url = "https://maven.squiddev.cc" }
+    maven { url = "https://api.modrinth.com/maven" }
+}
+version = "0.1.3-compat.1+26.2"
+group = "dev.veeda"
+base { archivesName = "createpoly" }
+def extraction = new JsonSlurper().parse(file("build-config/extraction.json"))
+def originalCreate = file(".gradle/${extraction.original_jar}")
+// Resolve exclusions only after fetchCreateBaseline has validated the original jar.
+def readBaseClasses = {
+    def names = [] as Set
+    new java.util.zip.ZipFile(originalCreate).withCloseable { zip ->
+        zip.entries().each { entry -> if (entry.name.endsWith(".class")) names.add(entry.name) }
+    }
+    names
+}
+loom {
+    accessWidenerPath = file("main/resources/createpoly.classtweaker")
+    mods { createpoly { sourceSet sourceSets.main } }
+}
+sourceSets {
+    main {
+        java.srcDirs = ["main/java", "patches/java"]
+        resources.srcDirs = ["main/resources"]
+    }
+    patchTool { java.srcDirs = ["build-tools"] }
+    compatTest {
+        java.srcDirs = ["compatTest/java"]
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += compileClasspath
+    }
+    regen {
+        java.srcDirs = ["tools"]
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.compileClasspath
+    }
+    dev {
+        java.srcDirs = ["dev/java"]
+        resources.srcDirs = ["dev/resources"]
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+configurations { polymerBundle; sguiBundle }
+def polymer = file(".gradle/${extraction.polymer_jar}")
+def sgui = file(".gradle/${extraction.sgui_jar}")
+def polymerModules = layout.buildDirectory.dir("polymer-modules")
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation files(originalCreate)
+    implementation files(sgui)
+    sguiBundle files(sgui)
+    polymerBundle files(polymer)
+    runtimeOnly files(polymer)
+    compileOnly fileTree(polymerModules) { include "*.jar" }
+    compileOnly("cc.tweaked:cc-tweaked-${cct_version}") { exclude group: "net.fabricmc.fabric-api" }
+    patchToolImplementation "org.ow2.asm:asm:9.10.1"
+    patchToolImplementation "org.ow2.asm:asm-tree:9.10.1"
+    patchToolImplementation "com.google.code.gson:gson:2.14.0"
+}
+tasks.register("extractPolymerModules", Sync) {
+    from({ configurations.polymerBundle.collect { zipTree(it) } }) {
+        include "META-INF/jars/*.jar"
+        eachFile { it.path = it.name }
+        includeEmptyDirs = false
+    }
+    into polymerModules
+}
+compileJava.dependsOn extractPolymerModules
+def buildTool = { String name, String toolClass, String text, Closure configure ->
+    tasks.register(name, JavaExec) {
+        description = text
+        dependsOn patchToolClasses
+        classpath = sourceSets.patchTool.runtimeClasspath
+        mainClass = "dev.veeda.build." + toolClass
+        configure.resolveStrategy = Closure.DELEGATE_FIRST
+        configure.delegate = delegate
+        configure()
+    }
+}
+buildTool("fetchCreateBaseline", "FetchCreateBaseline", "Download and verify Create Fly, Polymer and SGui") {
+    group = "build setup"
+    args projectDir.absolutePath, gradle.startParameter.offline.toString()
+}
+extractPolymerModules.dependsOn fetchCreateBaseline
+// Create member-patch sources are stored as diffs (patches/create); sync rebuilds the
+// gitignored patched copies in patches/java from the pinned original source.
+buildTool("syncCreatePatches", "CreatePatches", "Apply Create member-patch diffs to the pinned original source") {
+    group = "build"
+    dependsOn fetchCreateBaseline
+    args projectDir.absolutePath, "sync"
+}
+buildTool("makeCreatePatches", "CreatePatches", "Record edits in patches/java as diffs") {
+    group = "build"
+    args projectDir.absolutePath, "make"
+}
+buildTool("createSourceDigest", "CreatePatches", "Print the cached Create source digest for extraction.json source_tree_sha256") {
+    group = "build setup"
+    args projectDir.absolutePath, "digest"
+}
+buildTool("verifyCreatePatchDiffs", "CreatePatches", "The diff writer reproduces every tracked member patch") {
+    group = "verification"
+    dependsOn fetchCreateBaseline
+    args projectDir.absolutePath, "roundtrip"
+}
+compileJava.dependsOn syncCreatePatches
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand version: project.version }
+}
+java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+def patchOutput = layout.buildDirectory.dir("adapter-member-patches")
+tasks.register("emitMemberPatches", JavaExec) {
+    dependsOn compileJava, patchToolClasses
+    classpath = sourceSets.patchTool.runtimeClasspath
+    mainClass = "dev.veeda.build.MemberPatchEmitter"
+    args originalCreate.absolutePath, sourceSets.main.java.destinationDirectory.get().asFile.absolutePath, patchOutput.get().asFile.absolutePath
+    inputs.file originalCreate
+    inputs.dir sourceSets.main.java.destinationDirectory
+    outputs.dir patchOutput
+}
+jar {
+    dependsOn emitMemberPatches
+    def names = null
+    inputs.file originalCreate
+    exclude { details ->
+        if (names == null) names = readBaseClasses()
+        names.contains(details.path)
+    }
+    from(patchOutput)
+    from(configurations.sguiBundle) { into "META-INF/jars" }
+    from("LICENSE")
+    from("licenses") { into "licenses" }
+}
+tasks.register("serverJar") { dependsOn jar }
+processDevResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand version: project.version }
+}
+def devJar = tasks.register("devJar", Jar) {
+    group = "build"
+    description = "Development-tools jar for lab/fixture servers; install beside the adapter, never on main"
+    archiveBaseName = "createpoly-devtools"
+    from sourceSets.dev.output
+    from("LICENSE")
+}
+assemble.dependsOn devJar
+def adapterJarPath = { jar.archiveFile.get().asFile.absolutePath }
+def devJarPath = { devJar.get().archiveFile.get().asFile.absolutePath }
+buildTool("verifyDevSplit", "VerifyDevSplit", "Release adapter excludes development tools; development classes resolve against the adapter") {
+    group = "verification"
+    dependsOn jar, devJar
+    doFirst { args adapterJarPath(), devJarPath(), originalCreate.absolutePath }
+}
+check.dependsOn verifyDevSplit
+buildTool("verifyAdapterArtifact", "VerifyAdapterArtifact", "Independent adapter: member deltas, hooks and the pinned original") {
+    group = "verification"
+    dependsOn jar
+    doFirst { args adapterJarPath(), originalCreate.absolutePath, projectDir.absolutePath }
+}
+check.dependsOn verifyAdapterArtifact
+buildTool("verifyBootstrapOrder", "VerifyBootstrapOrder", "Startup registration and allocation order matches the approved list") {
+    group = "verification"
+    dependsOn jar
+    doFirst { args adapterJarPath(), "--baseline", file("build-config/bootstrap_order.json").absolutePath }
+}
+check.dependsOn verifyBootstrapOrder
+buildTool("writeBootstrapOrder", "VerifyBootstrapOrder", "Refresh build-config/bootstrap_order.json after a deliberate registration change") {
+    group = "verification"
+    dependsOn jar
+    doFirst { args adapterJarPath(), "--out", file("build-config/bootstrap_order.json").absolutePath }
+}
+buildTool("verifyJarContents", "VerifyJarContents", "Shipped jars contain no scripts, executables or tools/ files") {
+    group = "verification"
+    dependsOn jar, devJar, sourcesJar
+    doFirst { args adapterJarPath(), devJarPath(), sourcesJar.archiveFile.get().asFile.absolutePath }
+}
+check.dependsOn verifyJarContents
+tasks.register("verifyNativeTags", JavaExec) {
+    group = "verification"
+    dependsOn compatTestClasses
+    classpath = sourceSets.compatTest.runtimeClasspath
+    mainClass = "com.zurrtum.create.infrastructure.polymer.nativeclient.NativeTagIdsTest"
+}
+check.dependsOn verifyNativeTags
+
+// Independent Fabric mods for an isolated test server only. No fixture code ships in the adapter.
+["addon": "GearAddon", "patch": "GearPatch", "probe": "TagProbe"].each { id, entry ->
+    def fixtureJar = tasks.register("compat${entry}Jar", Jar) {
+        dependsOn compatTestClasses
+        from(sourceSets.compatTest.output) { include "example/${entry}*.class" }
+        from("compatTest/${id}")
+        archiveFileName = "compat-${id}.jar"
+        destinationDirectory = layout.buildDirectory.dir("compat-fixtures")
+    }
+    check.dependsOn fixtureJar
+}
+// Asset generators in tools/: each rewrites committed files under main from the pinned Create Fly
+// release and the Minecraft client jar. Run one when those inputs change, then review the diff.
+def minecraftClientJar = "${gradle.gradleUserHomeDir}/caches/fabric-loom/${minecraft_version}/minecraft-client.jar"
+def regenTools = [
+    regenControlFrame: "GenerateControlFrame",
+    regenControlTransforms: "GenerateControlTransforms",
+    regenChainScroll: "GenerateChainScroll",
+    regenDialogIcons: "GenerateDialogIcons",
+    regenParticleParents: "GenerateParticleParents",
+    regenWallCollision: "GenerateWallCollision",
+    regenBacktankHud: "GenerateBacktankHud",
+    regenStockKeeperGui: "GenerateStockKeeperGui",
+    regenComparisonGui: "GenerateComparisonGui",
+]
+regenTools.each { taskName, toolClass ->
+    tasks.register(taskName, JavaExec) {
+        group = "assets"
+        description = "Regenerate assets with tools/dev/veeda/tools/${toolClass}.java"
+        dependsOn regenClasses
+        classpath = sourceSets.regen.runtimeClasspath
+        mainClass = "dev.veeda.tools." + toolClass
+        args(project.findProperty("regenRoot") ?: projectDir.absolutePath, minecraftClientJar)
+    }
+}
+check.dependsOn compileRegenJava
+tasks.register("regenAssets") {
+    group = "assets"
+    description = "Run every asset generator in tools/"
+    dependsOn regenTools.keySet()
+}
+compileRegenJava.dependsOn extractPolymerModules
+sourcesJar {
+    dependsOn syncCreatePatches
+    from("build-tools") { into "build-tools" }
+    from("build-config/extraction.json")
+    from("LICENSE")
+    from("licenses") { into "licenses" }
+}
+
+// One code style for adapter, dev and tools sources. Run spotlessApply before committing; check fails otherwise.
+// Generated sources and Create member-patch templates are not formatted.
+spotless {
+    // The published sources contain both CRLF and LF files. Keep each file's existing convention.
+    lineEndings = com.diffplug.spotless.LineEnding.PRESERVE
+    java {
+        target "main/java/**/*.java", "dev/java/**/*.java", "tools/**/*.java"
+        targetExclude "**/PolymerPonderCatalog.java"
+        palantirJavaFormat("2.100.0")
+    }
+}
