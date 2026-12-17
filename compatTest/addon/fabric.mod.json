@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "id": "example_gears", "version": "1.0.0",
+  "entrypoints": {"main": ["example.GearAddon"]},
+  "depends": {"create": "=6.0.9-3"}
+}
