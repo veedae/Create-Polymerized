@@ -2,6 +2,8 @@ package com.zurrtum.create.infrastructure.polymer.nativeclient;
 
 import com.zurrtum.create.Create;
 import dev.veeda.createpoly.mixin.NativeTagPayloadAccessor;
+import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
+import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.io.BufferedReader;
@@ -25,7 +27,8 @@ public final class PolymerNativeRegistryIds {
     private static final ThreadLocal<Integer> CODEC_DEPTH = ThreadLocal.withInitial(() -> 0);
     private static volatile Map<Object, Mapping> mappings = Map.of();
 
-    private record Mapping(Map<Object, Integer> toClient, Object[] toServer, int[] serverToClient) {}
+    private record Mapping(
+            Map<Object, Integer> toClient, Object[] toServer, int[] serverToClient, Object[] serverValues) {}
 
     static void register() {
         ServerLifecycleEvents.SERVER_STARTED.register(server -> initialize());
@@ -71,23 +74,36 @@ public final class PolymerNativeRegistryIds {
         original.forEach((key, payload) -> {
             Registry<?> registry = BuiltInRegistries.REGISTRY.getValue(key.identifier());
             Mapping mapping = mappings.get(registry);
-            if (mapping == null) {
+            if (mapping == null && PolymerUtils.isServerOnlyRegistry(key)) return;
+            if (registry == null) {
                 translated.put(key, payload);
                 return;
             }
+            var resolver = tagResolver(registry, mapping, PacketContext.get());
             Map<Identifier, IntList> tags = new LinkedHashMap<>();
             ((NativeTagPayloadAccessor) (Object) payload).nativeTags().forEach((name, members) -> {
                 IntList ids = new IntArrayList(members.size());
                 for (int id : members) {
-                    if (id < 0 || id >= mapping.serverToClient().length || mapping.serverToClient()[id] < 0)
-                        throw new IllegalArgumentException("No original Create tag member ID in " + key);
-                    ids.add(mapping.serverToClient()[id]);
+                    int translatedId = resolver.translate(name, id);
+                    if (translatedId >= 0) ids.add(translatedId);
                 }
                 tags.put(name, ids);
             });
             translated.put(key, new TagNetworkSerialization.NetworkPayload(tags));
         });
         return translated;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static NativeTagIds tagResolver(Registry<?> raw, Mapping mapping, PacketContext context) {
+        Registry<Object> registry = (Registry<Object>) raw;
+        return new NativeTagIds(
+                registry.key(),
+                mapping == null ? null : mapping.serverToClient(),
+                mapping == null ? registry.size() : mapping.serverValues().length,
+                mapping == null ? registry::byId : id -> mapping.serverValues()[id],
+                registry::getKey,
+                value -> PolymerSyncedObject.canSyncRawToClient(registry, value, context));
     }
 
     @SuppressWarnings("unchecked")
@@ -137,7 +153,12 @@ public final class PolymerNativeRegistryIds {
             int[] serverToClient = new int[registry.size()];
             Arrays.fill(serverToClient, -1);
             toClient.forEach((value, clientId) -> serverToClient[registry.getId(value)] = clientId);
-            result.put(registry, new Mapping(Collections.unmodifiableMap(toClient), toServer, serverToClient));
+            // During packet encoding byId() decodes client IDs. Tag payloads contain server IDs.
+            Object[] serverValues = new Object[registry.size()];
+            registry.forEach(value -> serverValues[registry.getId(value)] = value);
+            result.put(
+                    registry,
+                    new Mapping(Collections.unmodifiableMap(toClient), toServer, serverToClient, serverValues));
         }
         Map<Object, Integer> toClient = new IdentityHashMap<>();
         Object[] toServer = new Object[Collections.max(states.values()) + 1];
@@ -168,7 +189,7 @@ public final class PolymerNativeRegistryIds {
                 (value, clientId) -> serverToClient[Block.BLOCK_STATE_REGISTRY.getId((BlockState) value)] = clientId);
         result.put(
                 Block.BLOCK_STATE_REGISTRY,
-                new Mapping(Collections.unmodifiableMap(toClient), toServer, serverToClient));
+                new Mapping(Collections.unmodifiableMap(toClient), toServer, serverToClient, null));
         mappings = Collections.unmodifiableMap(result);
         Create.LOGGER.info(
                 "Native Create wire-ID translation ready: {} registries, {} states, {} differing IDs, {} states from"
