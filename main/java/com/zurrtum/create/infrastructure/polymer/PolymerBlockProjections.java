@@ -156,9 +156,7 @@ public final class PolymerBlockProjections {
         int displayBackedBlocks = 0;
         for (Identifier modelId : PRIORITY_MODEL_IDS) {
             BlockState state = requestTexturedState(PolymerBlockModel.of(modelId), BlockModelType.LEAVES);
-            if (state == null) {
-                Create.LOGGER.warn("Polymer could not allocate priority Create model state for {}", modelId);
-            } else {
+            if (state != null) {
                 POLYMER_MODEL_STATES.put(modelId, state);
             }
         }
@@ -382,7 +380,7 @@ public final class PolymerBlockProjections {
                 unavailableStateModelFallbacks,
                 fallbackCount);
         Create.LOGGER.info(
-                "Polymer distinct block models allocated: {}, unavailable due to FULL_BLOCK capacity: {}",
+                "Polymer distinct block models allocated: {}, unavailable due to pool capacity or budget: {}",
                 TEXTURED_STATES.size(),
                 UNAVAILABLE_TEXTURED_STATES.size());
         Create.LOGGER.info(
@@ -538,6 +536,10 @@ public final class PolymerBlockProjections {
             return cached;
         }
         if (UNAVAILABLE_TEXTURED_STATES.contains(key)) {
+            return null;
+        }
+        if (!PolymerLeafBudget.allows(type)) {
+            UNAVAILABLE_TEXTURED_STATES.add(key);
             return null;
         }
 

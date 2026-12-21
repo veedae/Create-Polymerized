@@ -2,6 +2,7 @@ package com.zurrtum.create.infrastructure.polymer.collision;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.zurrtum.create.infrastructure.polymer.PolymerLeafBudget;
 import dev.veeda.createpoly.assets.CreateIds;
 import dev.veeda.createpoly.mixin.BlockResourceCreatorAccessor;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -64,6 +65,7 @@ public final class PolymerCrackModels {
     }
 
     public static @Nullable BlockState request(BlockModelType type, VoxelShape shape) {
+        if (!PolymerLeafBudget.allows(type)) return null;
         PolymerBlockModel crack = PolymerBlockModel.of(model(shape));
         BlockState state = type.name().startsWith("TRAPDOOR_")
                 ? BlockResourceCreatorAccessor.polymerpatch$getSharedCreator()
