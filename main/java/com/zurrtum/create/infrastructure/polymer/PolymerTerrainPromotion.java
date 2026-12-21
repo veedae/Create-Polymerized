@@ -73,7 +73,7 @@ final class PolymerTerrainPromotion {
                         ? BlockModelType.BIOME_COLORED_LEAVES
                         : BlockModelType.BIOME_COLORED_LEAVES_WATERLOGGED;
                 Key key = new Key(candidate, type);
-                if (!RESERVED.containsKey(key))
+                if (!RESERVED.containsKey(key) && PolymerLeafBudget.allows(type))
                     RESERVED.put(key, PolymerBlockResourceUtils.requestBlock(type, candidate));
                 BlockState carrier = RESERVED.get(key);
                 if (carrier == null || !compatible(source, carrier)) continue;

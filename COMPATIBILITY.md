@@ -44,6 +44,19 @@ tag, entry name and server ID. Never assume server and client numeric IDs match.
 This preview does not negotiate raw addon IDs. An unpatched addon can still
 prevent login even when installed on both sides.
 
+## Sharing leaf states
+
+By default Create uses at most half the states still available when it first
+requests each Polymer leaf pool. The limit applies separately to plain and
+biome-colored leaves, both dry and waterlogged. Other mods can still use the
+remaining states, so handle a null result from `requestBlock`.
+
+To give addons all leaf states, put `-Dcreatepoly.leafSharePercent=0` before
+`-jar` in the server launch command. The default is `50`. Setting `100`
+restores unrestricted allocation. Restart the server and regenerate the
+Polymer pack after changing this value. Lower limits can increase the number
+of display entities vanilla clients render.
+
 ## Verify your patch
 
 On a test server, put one projected addon item and one Create item in the same tag.

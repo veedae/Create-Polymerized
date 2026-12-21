@@ -4,6 +4,9 @@ import com.mojang.authlib.GameProfile;
 import com.zurrtum.create.infrastructure.polymer.nativeclient.PolymerNativeClients;
 import com.zurrtum.create.infrastructure.polymer.nativeclient.PolymerNativeRegistryIds;
 import dev.veeda.createpoly.api.CreatePolymerApi;
+import eu.pb4.polymer.blocks.api.BlockModelType;
+import eu.pb4.polymer.blocks.api.PolymerBlockModel;
+import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.core.api.block.BlockMapper;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -31,6 +34,16 @@ public final class TagProbe implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        var model = PolymerBlockModel.of(Identifier.parse("minecraft:block/glass"));
+        for (var pool : List.of(BlockModelType.LEAVES, BlockModelType.LEAVES_WATERLOGGED,
+                BlockModelType.BIOME_COLORED_LEAVES, BlockModelType.BIOME_COLORED_LEAVES_WATERLOGGED)) {
+            int left = PolymerBlockResourceUtils.getBlocksLeft(pool);
+            var state = PolymerBlockResourceUtils.requestBlock(pool, model);
+            if (state == null || PolymerBlockResourceUtils.getBlocksLeft(pool) != left - 1
+                    || state.getFluidState().isEmpty() == pool.name().endsWith("_WATERLOGGED"))
+                throw new AssertionError("Addon could not allocate " + pool + " with " + left + " left");
+            System.out.println("PASS: addon allocated " + pool + " from " + left + " remaining states");
+        }
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             try {
                 var profile = new GameProfile(UUID.randomUUID(), "CompatProbe");
