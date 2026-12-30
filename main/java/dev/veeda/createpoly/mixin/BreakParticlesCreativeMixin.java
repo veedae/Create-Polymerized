@@ -31,6 +31,7 @@ public abstract class BreakParticlesCreativeMixin {
                         .getKey(state.getBlock())
                         .getNamespace()
                         .equals(Create.MOD_ID)) return;
+        if (com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.active(player)) return;
         player.connection.send(new ClientboundLevelEventPacket(
                 LevelEvent.PARTICLES_DESTROY_BLOCK,
                 pos,

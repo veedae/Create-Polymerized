@@ -1,5 +1,6 @@
 package com.zurrtum.create.infrastructure.polymer.contraption;
 
+import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.Create;
 import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
 import com.zurrtum.create.content.contraptions.Contraption;
@@ -12,6 +13,7 @@ import com.zurrtum.create.infrastructure.polymer.PolymerAdapterConfig;
 import com.zurrtum.create.infrastructure.polymer.PolymerBlockProjections;
 import com.zurrtum.create.infrastructure.polymer.PolymerDisplays;
 import com.zurrtum.create.infrastructure.polymer.PolymerTintedModels;
+import com.zurrtum.create.infrastructure.polymer.block.PolymerBlockParts;
 import com.zurrtum.create.infrastructure.polymer.block.PolymerCopycatParts;
 import com.zurrtum.create.infrastructure.polymer.block.PolymerKineticVisuals;
 import com.zurrtum.create.infrastructure.polymer.collision.PolymerCollisionShulkers;
@@ -65,6 +67,7 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -216,6 +219,7 @@ public final class PolymerContraptionVisuals {
         Assembly assembly = ASSEMBLIES.get(entity);
         if (assembly == null) return List.of();
         List<DisplayElement> displays = new ArrayList<>(assembly.displays.values());
+        assembly.kinetics.values().forEach(group -> displays.addAll(group.elements));
         displays.addAll(assembly.bogeyDisplays);
         displays.addAll(PolymerContraptionPassengers.carriedDisplays(entity));
         return displays;
@@ -226,6 +230,7 @@ public final class PolymerContraptionVisuals {
         if (assembly == null) return Set.of();
         Set<DisplayElement> owned = Collections.newSetFromMap(new IdentityHashMap<>());
         owned.addAll(assembly.displays.values());
+        assembly.kinetics.values().forEach(group -> owned.addAll(group.elements));
         owned.addAll(assembly.bogeyDisplays);
         return owned;
     }
@@ -317,6 +322,97 @@ public final class PolymerContraptionVisuals {
     }
 
     private static final class Assembly extends AdapterHolder {
+        private final Map<BlockPos, KineticGroup> kinetics = new HashMap<>();
+
+        private record KineticGroup(
+                BlockState state,
+                int exposed,
+                List<DisplayElement> elements,
+                List<Matrix4f> transforms,
+                Quaternionf rotation) {}
+
+        private void removeKinetics(KineticGroup group) {
+            for (var element : group.elements) {
+                bodies.remove(element);
+                removeElement(element);
+            }
+        }
+
+        private void updateKinetics(
+                AbstractContraptionEntity entity,
+                Contraption contraption,
+                BlockPos pos,
+                StructureBlockInfo info,
+                Vec3 pivot,
+                Quaternionf rotation,
+                Vec3 center) {
+            BlockState state = info.state();
+            boolean motor = state.is(AllBlocks.CREATIVE_MOTOR);
+            boolean gearbox = state.is(AllBlocks.GEARBOX);
+            boolean encased = state.is(AllBlocks.ANDESITE_ENCASED_SHAFT)
+                    || state.is(AllBlocks.BRASS_ENCASED_SHAFT)
+                    || state.is(AllBlocks.METAL_GIRDER_ENCASED_SHAFT);
+            if (!motor && !gearbox && !encased) {
+                if (!kinetics.isEmpty()) {
+                    var old = kinetics.remove(pos);
+                    if (old != null) removeKinetics(old);
+                }
+                return;
+            }
+            int exposed = 0;
+            for (Direction face : Direction.values()) {
+                var neighbor = contraption.getBlocks().get(pos.relative(face));
+                if (neighbor == null || !neighbor.state().isSolidRender()) exposed |= 1 << face.ordinal();
+            }
+            var group = kinetics.get(pos);
+            boolean fresh = group == null || group.state != state || group.exposed != exposed;
+            if (fresh) {
+                if (group != null) removeKinetics(group);
+                group = new KineticGroup(state, exposed, new ArrayList<>(), new ArrayList<>(), new Quaternionf());
+                kinetics.put(pos, group);
+                var axis = PolymerBlockParts.axisOf(state);
+                if (encased) {
+                    addShaft(group, pos, axis.getPositive(), true);
+                } else {
+                    Direction output = motor ? state.getValue(BlockStateProperties.FACING) : null;
+                    for (Direction face : Direction.values()) {
+                        if ((exposed & (1 << face.ordinal())) == 0) continue;
+                        if (MovingKineticLayout.hasShaft(axis, output, face)) {
+                            addShaft(group, pos, face, false);
+                        }
+                    }
+                }
+            }
+            if (group.elements.isEmpty()) return;
+            var brightness = fresh || (entity.tickCount & 3) == 0 ? light(entity.level(), center) : null;
+            boolean rotated = fresh || rotationDiffers(group.rotation, rotation);
+            if (rotated) group.rotation.set(rotation);
+            var base = rotated ? new Matrix4f().rotation(rotation).translate(pos.getX(), pos.getY(), pos.getZ()) : null;
+            for (int i = 0; i < group.elements.size(); i++) {
+                var element = group.elements.get(i);
+                if (fresh || element.getOffset().distanceToSqr(pivot) > 1.0E-8) element.setOffset(pivot);
+                if (rotated) element.setTransformation(new Matrix4f(base).mul(group.transforms.get(i)));
+                if (brightness != null && !brightness.equals(element.getBrightness()))
+                    element.setBrightness(brightness);
+                if (fresh) {
+                    element.setInterpolationDuration(smoothTicks(entity));
+                    element.setTeleportDuration(smoothTicks(entity));
+                    PolymerContraptionLab.display(entity, element);
+                    addElement(element);
+                    bodies.add(element);
+                } else element.startInterpolationIfDirty();
+            }
+        }
+
+        private static void addShaft(KineticGroup group, BlockPos pos, Direction face, boolean encased) {
+            var axis = face.getAxis();
+            var pose = PolymerBlockParts.spin(axis, PolymerBlockParts.rotationOffset(group.state, axis, pos))
+                    .mul(encased ? PolymerBlockParts.rotateToFaceVertical(face) : PolymerBlockParts.rotateToFace(face));
+            var model = PolymerBlockParts.model(encased ? "encased_shaft/shaft" : "shaft_half");
+            group.elements.add(PolymerDisplays.item(PolymerBlockParts.displayItem(model), ItemDisplayContext.NONE));
+            group.transforms.add(PolymerBlockParts.displayTransform(pose));
+        }
+
         private final Map<BlockPos, DisplayElement> displays = new HashMap<>();
         private final Map<BlockPos, Identifier> itemModels = new HashMap<>();
         private final Map<BlockPos, GenericEntityElement> interactions = new HashMap<>();
@@ -379,6 +475,11 @@ public final class PolymerContraptionVisuals {
                 }
             }
 
+            kinetics.entrySet().removeIf(entry -> {
+                if (present.contains(entry.getKey())) return false;
+                removeKinetics(entry.getValue());
+                return true;
+            });
             Iterator<Map.Entry<BlockPos, DisplayElement>> iterator =
                     displays.entrySet().iterator();
             while (iterator.hasNext()) {
@@ -445,6 +546,7 @@ public final class PolymerContraptionVisuals {
                 }
 
                 Vec3 worldCenter = entity.toGlobalVector(Vec3.atCenterOf(localPos), 1);
+                updateKinetics(entity, contraption, localPos, entry.getValue(), pivotOffset, rotation, worldCenter);
                 Identifier itemModel = PolymerKineticVisuals.movingItemModel(state);
                 var sourceDisplayModel = PolymerBlockProjections.movingDisplayModel(state);
                 if (itemModel == null && sourceDisplayModel != null)

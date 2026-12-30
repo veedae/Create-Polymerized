@@ -40,6 +40,19 @@ final class PolymerItemProjections {
         }
 
         @Override
+        public boolean isIgnoringBlockInteractionPlaySoundExceptedEntity(
+                net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.server.level.ServerPlayer player,
+                net.minecraft.world.InteractionHand hand,
+                ItemStack stack,
+                net.minecraft.server.level.ServerLevel level,
+                net.minecraft.world.phys.BlockHitResult hit) {
+            // The projected item cannot predict BlockItem.place. Keep the original broadcast and include the placer.
+            return stack.getItem() instanceof net.minecraft.world.item.BlockItem
+                    && com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.active(player);
+        }
+
+        @Override
         public boolean canSyncRawToClient(PacketContext context) {
             return PolymerNativeClients.isNative(context);
         }

@@ -1,7 +1,6 @@
 package com.zurrtum.create.infrastructure.polymer.block;
 
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.zurrtum.create.AllBlockTags;
@@ -374,21 +373,7 @@ public final class PolymerCopycatParts {
     public static void addAssets(ResourcePackBuilder builder) {
         JsonObject vein = readAsset("assets/minecraft/blockstates/sculk_vein.json");
         if (vein == null) throw new IllegalStateException("Missing vanilla sculk_vein blockstate for the step carrier");
-        int changed = 0;
-        for (JsonElement part : vein.getAsJsonArray("multipart")) {
-            JsonObject when = part.getAsJsonObject().getAsJsonObject("when");
-            if (when == null || !when.keySet().equals(Set.copyOf(PolymerCopycatBaker.FACES))) continue;
-            boolean allFalse = true;
-            for (var value : when.entrySet())
-                allFalse &= value.getValue().getAsString().equalsIgnoreCase("false");
-            if (!allFalse) continue;
-            JsonObject empty = new JsonObject();
-            empty.addProperty("model", changed == 0 ? PolymerCrackModels.CUBE.toString() : "polymer:block/empty");
-            part.getAsJsonObject().add("apply", empty);
-            changed++;
-        }
-        if (changed != 6)
-            throw new IllegalStateException("Native vein fallback schema changed; review the copycat step carrier");
+        VeinCarrierModel.apply(vein, PolymerCrackModels.CUBE.toString());
         builder.addStringData("assets/minecraft/blockstates/sculk_vein.json", vein.toString());
 
         Runtime catalogue = catalogue();

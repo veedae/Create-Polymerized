@@ -33,7 +33,7 @@ public abstract class PolymerPackWriterMixin {
         for (Map.Entry<String, PackResource> entry : entries) {
             String path = entry.getKey();
             if (path.endsWith("/")) continue;
-            if (path.startsWith("assets/")) {
+            if (path.startsWith("assets/") && !path.equals("assets/createpoly/sounds.json")) {
                 int slash = path.indexOf('/', 7);
                 if (slash < 0 || DROPPED_NAMESPACES.contains(path.substring(7, slash))) continue;
                 if (path.startsWith("assets/create/")

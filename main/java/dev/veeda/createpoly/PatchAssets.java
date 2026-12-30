@@ -36,5 +36,6 @@ public final class PatchAssets {
             var assets = root.resolve("assets");
             if (Files.isDirectory(assets)) PackAssetWriter.copyAssetTree(builder, assets);
         }
+        com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.addAssets(builder);
     }
 }

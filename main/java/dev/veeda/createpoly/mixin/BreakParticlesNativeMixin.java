@@ -31,6 +31,13 @@ public abstract class BreakParticlesNativeMixin {
                 ? Block.getId(PolymerBlockParticles.material((ServerLevel) (Object) this, pos, Block.stateById(data)))
                 : data;
         original.call(excluded, eventId, pos, rawMaterial);
+        if (eventId == LevelEvent.PARTICLES_DESTROY_BLOCK
+                && excluded instanceof ServerPlayer breaker
+                && com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.active(breaker)) {
+            com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.breaker(
+                    breaker, pos, Block.stateById(data), Block.stateById(rawMaterial));
+            return;
+        }
         if (create && excluded instanceof ServerPlayer player && !PolymerNativeClients.isNative(player))
             player.connection.send(new ClientboundLevelEventPacket(eventId, pos, material, false));
     }
