@@ -199,6 +199,20 @@ tasks.register("verifyNativeTags", JavaExec) {
     mainClass = "com.zurrtum.create.infrastructure.polymer.nativeclient.NativeTagIdsTest"
 }
 check.dependsOn verifyNativeTags
+tasks.register("verifyMovingKinetics", JavaExec) {
+    group = "verification"
+    dependsOn compatTestClasses
+    classpath = sourceSets.compatTest.runtimeClasspath
+    mainClass = "com.zurrtum.create.infrastructure.polymer.contraption.MovingKineticLayoutTest"
+}
+check.dependsOn verifyMovingKinetics
+tasks.register("verifyVeinCarrier", JavaExec) {
+    group = "verification"
+    dependsOn compatTestClasses
+    classpath = sourceSets.compatTest.runtimeClasspath
+    mainClass = "com.zurrtum.create.infrastructure.polymer.block.VeinCarrierModelTest"
+}
+check.dependsOn verifyVeinCarrier
 
 // Independent Fabric mods for an isolated test server only. No fixture code ships in the adapter.
 ["addon": "GearAddon", "patch": "GearPatch", "probe": "TagProbe"].each { id, entry ->

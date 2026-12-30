@@ -69,6 +69,9 @@ public abstract class MiningNativeMixin {
                 level,
                 isDestroyingBlock ? destroyPos : delayedDestroyPos,
                 isDestroyingBlock || hasDelayedDestroy);
+        if (isDestroyingBlock && level.getGameTime() % 4 == 0 && level.hasChunkAt(destroyPos))
+            com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.mine(
+                    player, destroyPos, level.getBlockState(destroyPos));
         if (isDestroyingBlock) PolymerProxyMining.progress(player, destroyPos);
         else if (hasDelayedDestroy) PolymerProxyMining.progress(player, delayedDestroyPos);
     }

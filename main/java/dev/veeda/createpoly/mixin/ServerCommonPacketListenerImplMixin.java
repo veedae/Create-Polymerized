@@ -37,6 +37,13 @@ public abstract class ServerCommonPacketListenerImplMixin {
     private void suppressCreateClientboundPacket(Packet<?> packet, CallbackInfo ci) {
         if (NativePresentationPolicy.nativeReceiver(this)) return;
         Packet<?> translated = PolymerContraptionPassengers.rewrite(packet);
+        if (packet instanceof net.minecraft.network.protocol.game.ClientboundLevelEventPacket event
+                && (Object) this instanceof ServerGamePacketListenerImpl receiver
+                && com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.replaceBreak(
+                        receiver.player, event)) {
+            ci.cancel();
+            return;
+        }
         if (translated != packet && (Object) this instanceof ServerGamePacketListenerImpl listener) {
             listener.send(translated);
             ci.cancel();
