@@ -233,19 +233,21 @@ public final class TagProbe implements ModInitializer {
                     throw new AssertionError("Step " + state + " active=" + active + " " + sounds);
             }
             for (var state : List.of(shaft, cogwheel, Blocks.SCULK_VEIN.defaultBlockState(), Blocks.STONE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState())) {
-                capture.packets.clear();
-                listener.send(new ClientboundLevelEventPacket(LevelEvent.PARTICLES_DESTROY_BLOCK,
-                        player.blockPosition(), Block.getId(state), false));
-                var sounds = capture.packets.stream().filter(ClientboundSoundPacket.class::isInstance)
-                        .map(ClientboundSoundPacket.class::cast).toList();
-                int count = active && !state.is(Blocks.DEEPSLATE) ? 1 : 0;
-                if (sounds.size() != count || count == 1 && !sounds.getFirst().getSound().value().location()
-                        .equals(state.getSoundType().getBreakSound().location()))
-                    throw new AssertionError("Break " + state + " active=" + active + " " + capture.packets);
-                boolean split = active && (state == shaft || state == cogwheel);
-                if (capture.packets.stream().filter(ClientboundLevelParticlesPacket.class::isInstance).count() != (split ? 1 : 0)
-                        || capture.packets.stream().filter(ClientboundLevelEventPacket.class::isInstance).count() != (split ? 0 : 1))
-                    throw new AssertionError("Wrong particles " + capture.packets);
+                for (int event : new int[] {LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, LevelEvent.PARTICLES_DESTROY_BLOCK}) {
+                    capture.packets.clear();
+                    listener.send(new ClientboundLevelEventPacket(event,
+                            player.blockPosition(), Block.getId(state), false));
+                    var sounds = capture.packets.stream().filter(ClientboundSoundPacket.class::isInstance)
+                            .map(ClientboundSoundPacket.class::cast).toList();
+                    int count = active && event == LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK && !state.is(Blocks.DEEPSLATE) ? 1 : 0;
+                    if (sounds.size() != count || count == 1 && !sounds.getFirst().getSound().value().location()
+                            .equals(state.getSoundType().getBreakSound().location()))
+                        throw new AssertionError("Break " + event + " " + state + " active=" + active + " " + capture.packets);
+                    boolean split = active && (state == shaft || state == cogwheel);
+                    if (capture.packets.stream().filter(ClientboundLevelParticlesPacket.class::isInstance).count() != (split ? 1 : 0)
+                            || capture.packets.stream().filter(ClientboundLevelEventPacket.class::isInstance).count() != (split ? 0 : 1))
+                        throw new AssertionError("Wrong particles " + capture.packets);
+                }
             }
         }
         System.out.println("PASS: track, snow, shaft, vein and stone effects, native=" + nativeCreate);

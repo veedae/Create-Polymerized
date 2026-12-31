@@ -35,7 +35,7 @@ public final class PolymerBedrockCarriers {
         void accept(BlockState carrier, BlockState source, PolymerBlockModel model);
     }
 
-    static boolean isBedrock(@Nullable PacketContext context) {
+    public static boolean isBedrock(@Nullable PacketContext context) {
         return false;
     }
 

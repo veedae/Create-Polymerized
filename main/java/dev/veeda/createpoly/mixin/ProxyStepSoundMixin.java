@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ProxyStepSoundMixin {
     @Inject(method = "playStepSound", at = @At("HEAD"))
     private void createpolyStep(BlockPos pos, BlockState state, CallbackInfo ci) {
-        if ((Object) this instanceof ServerPlayer player) PolymerProxySounds.step(player, state, false);
+        if ((Object) this instanceof ServerPlayer player) PolymerProxySounds.step(player, pos, state);
     }
 
     @Inject(method = "playCombinationStepSounds", at = @At("HEAD"))

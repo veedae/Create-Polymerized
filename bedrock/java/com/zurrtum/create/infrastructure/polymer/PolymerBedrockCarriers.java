@@ -246,7 +246,7 @@ public final class PolymerBedrockCarriers {
         };
     }
 
-    static boolean isBedrock(@Nullable PacketContext context) {
+    public static boolean isBedrock(@Nullable PacketContext context) {
         if (context == null) return false;
         GameProfile profile = context.get(PacketContext.GAME_PROFILE);
         return profile != null && isBedrock(profile.id());

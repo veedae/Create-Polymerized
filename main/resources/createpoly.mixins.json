@@ -67,6 +67,8 @@
     "BreakParticlesNativeMixin",
     "ProxyStepSoundMixin",
     "ProxyLandingSoundMixin",
+    "ProxyClickSoundMixin$DeskBell",
+    "ProxyClickSoundMixin$SlidingDoor",
     "ProxySoundPacketMixin",
     "MiningNativeMixin",
     "CouplingNativeMixin",

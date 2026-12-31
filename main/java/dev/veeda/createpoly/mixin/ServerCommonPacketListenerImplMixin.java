@@ -39,7 +39,7 @@ public abstract class ServerCommonPacketListenerImplMixin {
         Packet<?> translated = PolymerContraptionPassengers.rewrite(packet);
         if (packet instanceof net.minecraft.network.protocol.game.ClientboundLevelEventPacket event
                 && (Object) this instanceof ServerGamePacketListenerImpl receiver
-                && com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.replaceBreak(
+                && com.zurrtum.create.infrastructure.polymer.effects.PolymerProxySounds.replaceEvent(
                         receiver.player, event)) {
             ci.cancel();
             return;

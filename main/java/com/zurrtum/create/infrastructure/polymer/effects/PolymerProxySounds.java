@@ -3,6 +3,8 @@ package com.zurrtum.create.infrastructure.polymer.effects;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.zurrtum.create.foundation.block.SoundControlBlock;
+import com.zurrtum.create.infrastructure.polymer.PolymerBedrockCarriers;
 import com.zurrtum.create.infrastructure.polymer.nativeclient.PolymerNativeClients;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.api.ResourcePackBuilder;
@@ -23,6 +25,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
@@ -73,15 +76,25 @@ public final class PolymerProxySounds {
     }
 
     public static boolean active(ServerPlayer player) {
-        return !PolymerNativeClients.isNative(player) && PolymerResourcePackUtils.hasMainPack(player.connection);
+        // Geyser answers for its players that a required pack is loaded, but they never see it.
+        return !PolymerNativeClients.isNative(player)
+                && !PolymerBedrockCarriers.isBedrock(player.getUUID())
+                && PolymerResourcePackUtils.hasMainPack(player.connection);
+    }
+
+    /** Whether this is somebody whose own game plays the sounds of what they do with Create's blocks. */
+    public static boolean predicts(Entity actor) {
+        return !(actor instanceof ServerPlayer player) || PolymerNativeClients.isNative(player);
     }
 
     public static Holder<SoundEvent> outgoing(Holder<SoundEvent> sound) {
         var event = sound.value();
         if (!redirected(event.location())) return sound;
         PacketContext context = PacketContext.get();
-        if (context == null || PolymerNativeClients.isNative(context) || !PolymerResourcePackUtils.hasMainPack(context))
-            return sound;
+        if (context == null
+                || PolymerNativeClients.isNative(context)
+                || PolymerBedrockCarriers.isBedrock(context)
+                || !PolymerResourcePackUtils.hasMainPack(context)) return sound;
         return alias(sound);
     }
 
@@ -91,8 +104,15 @@ public final class PolymerProxySounds {
                 Identifier.fromNamespaceAndPath("createpoly", event.location().getPath()), event.fixedRange()));
     }
 
+    public static void step(ServerPlayer player, BlockPos pos, BlockState state) {
+        step(player, state, type(player, pos, state), false);
+    }
+
     public static void step(ServerPlayer player, BlockState state, boolean muffled) {
-        var type = state.getSoundType();
+        step(player, state, state.getSoundType(), muffled);
+    }
+
+    private static void step(ServerPlayer player, BlockState state, SoundType type, boolean muffled) {
         var sound = type.getStepSound();
         if (!create(state) && !redirected(sound.location())) return;
         if (player.isSilent() || !active(player)) return;
@@ -122,10 +142,35 @@ public final class PolymerProxySounds {
                 java.util.concurrent.ThreadLocalRandom.current().nextLong()));
     }
 
-    public static void mine(ServerPlayer player, BlockPos pos, BlockState state) {
-        if (state.isAir() || !active(player)) return;
-        var type = PolymerBlockParticles.material(player.level(), pos, state).getSoundType();
-        if (!create(state) && !redirected(type.getHitSound().location())) return;
+    /** Whether the game breaks a block with this event. Only one of the two has a sound. */
+    public static boolean breaks(int event) {
+        return event == LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK || event == LevelEvent.PARTICLES_DESTROY_BLOCK;
+    }
+
+    /** Whoever breaks a block is not sent the event that everybody else is. */
+    public static void breaker(ServerPlayer player, int event, BlockPos pos, BlockState source, BlockState material) {
+        boolean creative = player.getAbilities().instabuild;
+        boolean packed = active(player);
+        if (event == LevelEvent.PARTICLES_DESTROY_BLOCK) {
+            if (create(source))
+                player.connection.send(new ClientboundLevelEventPacket(event, pos, Block.getId(material), false));
+        } else if (create(source)) {
+            // Without the pack a client plays the sound of the stand-in it sees, but only in creative.
+            if (packed || !creative && !PolymerBedrockCarriers.isBedrock(player.getUUID()))
+                breakSound(player, pos, material);
+            // In survival Polymer sends the particles.
+            if (packed && creative) specks(player, pos, material);
+        } else if (packed && redirected(source.getSoundType().getBreakSound().location())) {
+            // The breaking player already predicted the particles.
+            breakSound(player, pos, source);
+        }
+    }
+
+    /** The sound of a hit, if the player's own client does not play the right one. */
+    public static boolean mine(ServerPlayer player, BlockPos pos, BlockState state) {
+        if (state.isAir() || !active(player)) return false;
+        var type = type(player, pos, state);
+        if (!create(state) && !redirected(type.getHitSound().location())) return false;
         player.connection.send(new ClientboundSoundPacket(
                 Holder.direct(type.getHitSound()),
                 SoundSource.BLOCKS,
@@ -135,15 +180,14 @@ public final class PolymerProxySounds {
                 (type.getVolume() + 1) / 8f,
                 type.getPitch() * .5f,
                 java.util.concurrent.ThreadLocalRandom.current().nextLong()));
+        return true;
     }
 
-    public static void breaker(ServerPlayer player, BlockPos pos, BlockState source, BlockState material) {
-        if (create(source)) {
-            sendBreak(player, pos, material);
-        } else if (redirected(source.getSoundType().getBreakSound().location())) {
-            // The breaking player already predicted the particles.
-            breakSound(player, pos, source);
-        }
+    /** As in Create's client, a copycat sounds like the material in it. */
+    private static SoundType type(ServerPlayer player, BlockPos pos, BlockState state) {
+        return state.getBlock() instanceof SoundControlBlock block
+                ? block.getSoundGroup(player.level(), pos)
+                : state.getSoundType();
     }
 
     private static void breakSound(ServerPlayer player, BlockPos pos, BlockState state) {
@@ -159,21 +203,28 @@ public final class PolymerProxySounds {
                 java.util.concurrent.ThreadLocalRandom.current().nextLong()));
     }
 
-    public static boolean replaceBreak(ServerPlayer player, ClientboundLevelEventPacket packet) {
-        if (packet.getType() != LevelEvent.PARTICLES_DESTROY_BLOCK) return false;
-        var state = Block.stateById(packet.getData());
-        if (!create(state) && redirected(state.getSoundType().getBreakSound().location())) {
-            if (active(player)) breakSound(player, packet.getPos(), state);
-            return false;
+    /** Sends the sound of a hit or break apart from its particles. False if the event can go out as it is. */
+    public static boolean replaceEvent(ServerPlayer player, ClientboundLevelEventPacket packet) {
+        int event = packet.getType();
+        var pos = packet.getPos();
+        if (event == LevelEvent.PARTICLES_AND_SOUND_DESTROY_PROGRESS) {
+            if (!mine(player, pos, player.level().getBlockState(pos))) return false;
+            player.connection.send(new ClientboundLevelEventPacket(
+                    LevelEvent.PARTICLES_DESTROY_PROGRESS, pos, packet.getData(), packet.isGlobalEvent()));
+            return true;
         }
-        if (!create(state) || !active(player)) return false;
-        sendBreak(player, packet.getPos(), state);
-        return true;
+        if (!breaks(event) || !active(player)) return false;
+        var state = Block.stateById(packet.getData());
+        boolean create = create(state);
+        if (create) state = PolymerBlockParticles.material(player.level(), pos, state);
+        if (event == LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK
+                && (create || redirected(state.getSoundType().getBreakSound().location())))
+            breakSound(player, pos, state);
+        if (create) specks(player, pos, state);
+        return create;
     }
 
-    private static void sendBreak(ServerPlayer player, BlockPos pos, BlockState state) {
-        // Event 2001 would play the particle carrier's sound along with its texture.
-        breakSound(player, pos, state);
+    private static void specks(ServerPlayer player, BlockPos pos, BlockState state) {
         var texture = PolymerBlockParticles.get(state);
         if (texture == null) texture = create(state) ? Blocks.ANDESITE.defaultBlockState() : state;
         player.connection.send(new ClientboundLevelParticlesPacket(
